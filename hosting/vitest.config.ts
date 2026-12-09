@@ -7,6 +7,11 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     include: ['src/**/*.test.ts'],
+    server: {
+      deps: {
+        inline: ['lit-async'],
+      },
+    },
   },
   resolve: {
     alias: {

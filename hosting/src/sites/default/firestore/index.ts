@@ -24,6 +24,11 @@ export class DefaultFirestore extends PageElement {
 
   protected readonly sampleDocument = new SampleDocument({ id: 'sample' });
 
+  public override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.sampleDocument.unwatch();
+  }
+
   protected override renderContents(): TemplateResult {
     return pageContainer(html`
       ${pageHero({
@@ -74,7 +79,7 @@ export class DefaultFirestore extends PageElement {
         })}
         ${pageResultBox(html`
           <span class="font-medium text-success-600 dark:text-success-400">
-            ${track(this.sampleDocument.snapshot, (sample) => (sample ? sample.data.name : this.trans('no_data')))}
+            ${track(this.sampleDocument.snapshot, (sample) => (sample?.exists ? sample.data.name : this.trans('no_data')))}
           </span>
         `)}
       `)}
