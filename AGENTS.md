@@ -188,7 +188,8 @@ The repository is a single npm workspace with two member packages: `hosting` and
 - Always run `npm install` from the repository root; there is one root `package-lock.json` and no per-package lockfiles
 - Add a dependency to a specific package with `npm install <pkg> -w hosting` or `npm install <pkg> -w functions`
 - `overrides` only takes effect in the root `package.json`; never add it to member packages
-- `functions/` ships as a self-contained bundle (`lib/index.cjs`); only the packages listed in its `dependencies` are installed by Firebase on deploy, resolved from version ranges since there is no package-level lockfile
+- `functions/` deploys from `functions/lib/` (`firebase.json` `source`), not from `functions/` itself: the build bundles everything into `lib/index.cjs` except the packages in `functions/package.json` `dependencies`, and emits `lib/package.json` listing only those, pinned to the versions in the root lockfile; the `prepare:deploy` predeploy step then generates `lib/package-lock.json`
+- Keep `functions/package.json` `dependencies` limited to packages that must be installed at runtime (currently `firebase-admin` and `firebase-functions`); libraries that can be bundled go in `devDependencies`
 
 ### Development Commands
 

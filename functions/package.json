@@ -2,13 +2,13 @@
   "name": "functions",
   "version": "0.1.0",
   "type": "module",
-  "main": "lib/index.cjs",
   "scripts": {
     "lint": "vp lint .",
     "fmt": "vp fmt -c ../.oxfmtrc.json",
     "check": "vp fmt --check -c ../.oxfmtrc.json && vp check --no-fmt",
     "build": "vp build",
     "build:watch": "vp build --watch",
+    "prepare:deploy": "cd lib && npm install --package-lock-only --ignore-scripts --no-audit --no-fund --workspaces=false",
     "preemulators": "npm run emulators:kill",
     "preemulators:exec": "npm run emulators:kill",
     "emulators": "mkdir -p ../.artifacts/firebase && cd ../.artifacts/firebase && FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-tokiwa-template} FIREBASE_STORAGE_BUCKET=${FIREBASE_STORAGE_BUCKET:-${FIREBASE_PROJECT_ID:-tokiwa-template}.appspot.com} firebase --config ../../firebase.functions-test.json emulators:start --project \"${FIREBASE_PROJECT_ID:-tokiwa-template}\" --only auth,firestore,storage",
@@ -22,11 +22,11 @@
     "logs": "firebase functions:log"
   },
   "dependencies": {
-    "@mzsn/firestore": "^1.2.13",
     "firebase-admin": "14.3.0",
     "firebase-functions": "^7.3.2"
   },
   "devDependencies": {
+    "@mzsn/firestore": "^1.2.13",
     "@types/node": "^26.3.0",
     "firebase-functions-test": "^3.5.0",
     "typescript": "~6.0.3",
